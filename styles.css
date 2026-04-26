@@ -386,9 +386,22 @@ h3 {
   left: -54px;
 }
 
-.visual-card {
+.hero-person {
   position: absolute;
   z-index: 2;
+  right: 50%;
+  bottom: -22px;
+  width: min(82%, 430px);
+  max-height: 108%;
+  object-fit: contain;
+  object-position: bottom center;
+  transform: translateX(45%);
+  filter: drop-shadow(0 26px 34px rgba(8, 47, 98, 0.2));
+}
+
+.visual-card {
+  position: absolute;
+  z-index: 3;
   display: grid;
   place-items: center;
   background: rgba(255, 255, 255, 0.84);
@@ -413,17 +426,16 @@ h3 {
 }
 
 .main-tool {
-  width: min(72%, 360px);
+  width: 104px;
   aspect-ratio: 1;
-  top: 50%;
-  right: 50%;
-  transform: translate(50%, -50%);
+  top: 42px;
+  right: 42px;
   border-radius: 8px;
 }
 
 .main-tool svg {
-  width: 76%;
-  height: 76%;
+  width: 64%;
+  height: 64%;
 }
 
 .main-tool svg circle {
@@ -442,8 +454,8 @@ h3 {
 }
 
 .mini-heat {
-  top: 64px;
-  left: 66px;
+  top: 60px;
+  left: 52px;
   color: var(--orange-400);
 }
 
@@ -452,8 +464,8 @@ h3 {
 }
 
 .mini-cool {
-  right: 42px;
-  bottom: 84px;
+  right: 44px;
+  bottom: 64px;
   color: var(--blue-600);
 }
 
@@ -462,8 +474,8 @@ h3 {
 }
 
 .mini-repair {
-  left: 80px;
-  bottom: 62px;
+  left: 58px;
+  bottom: 72px;
 }
 
 .section-heading {
@@ -857,7 +869,7 @@ h3 {
   }
 
   .main-tool {
-    width: 70%;
+    width: 86px;
     border-radius: 8px;
   }
 

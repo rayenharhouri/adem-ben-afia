@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بطاقة أعمال | آدم بن عافية</title>
+    <style>
+      :root {
+        --blue-950: #082f62;
+        --blue-800: #0a4f9f;
+        --blue-600: #1478ed;
+        --blue-100: #dff0ff;
+        --blue-50: #f3f9ff;
+        --cyan: #75d8ff;
+        --text: #102033;
+        --muted: #607186;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 78% 12%, rgba(117, 216, 255, 0.28), transparent 28%),
+          radial-gradient(circle at 16% 82%, rgba(20, 120, 237, 0.16), transparent 30%),
+          #edf6ff;
+        font-family: Tajawal, "Segoe UI", Arial, sans-serif;
+      }
+
+      .card-wrap {
+        display: grid;
+        gap: 14px;
+      }
+
+      .print-note {
+        margin: 0;
+        color: var(--blue-950);
+        font-size: 14px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .business-card {
+        position: relative;
+        width: 90mm;
+        height: 55mm;
+        display: grid;
+        grid-template-columns: 1fr 28mm;
+        gap: 5mm;
+        overflow: hidden;
+        padding: 5.6mm;
+        background: var(--white);
+        border: 1px solid rgba(20, 120, 237, 0.18);
+        border-radius: 8px;
+        box-shadow: 0 24px 60px rgba(8, 47, 98, 0.18);
+      }
+
+      .card-portrait {
+        position: absolute;
+        z-index: 1;
+        left: 28mm;
+        bottom: -9mm;
+        height: 61mm;
+        max-width: 45mm;
+        object-fit: contain;
+        object-position: bottom center;
+        opacity: 0.19;
+        filter: saturate(1.05) drop-shadow(0 8px 14px rgba(8, 47, 98, 0.18));
+        pointer-events: none;
+      }
+
+      .business-card::before,
+      .business-card::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        pointer-events: none;
+      }
+
+      .business-card::before {
+        width: 42mm;
+        height: 42mm;
+        top: -20mm;
+        right: -14mm;
+        background:
+          radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.18) 28%, transparent 46%),
+          rgba(20, 120, 237, 0.12);
+        border: 1px solid rgba(20, 120, 237, 0.12);
+      }
+
+      .business-card::after {
+        width: 24mm;
+        height: 24mm;
+        left: 23mm;
+        bottom: -13mm;
+        background:
+          radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.14) 30%, transparent 48%),
+          rgba(117, 216, 255, 0.18);
+        border: 1px solid rgba(20, 120, 237, 0.1);
+      }
+
+      .identity,
+      .qr-panel {
+        position: relative;
+        z-index: 2;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 3mm;
+        margin-bottom: 3mm;
+      }
+
+      .brand-mark {
+        width: 10.5mm;
+        height: 10.5mm;
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        color: var(--white);
+        background: linear-gradient(135deg, var(--blue-800), var(--cyan));
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--blue-950);
+        font-size: 20px;
+        line-height: 1.1;
+        letter-spacing: 0;
+      }
+
+      .role {
+        margin: 1mm 0 0;
+        color: var(--blue-600);
+        font-size: 10.5px;
+        font-weight: 800;
+        line-height: 1.35;
+      }
+
+      .services {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.6mm;
+        margin: 0 0 3mm;
+        padding: 0;
+        list-style: none;
+      }
+
+      .services li {
+        padding: 0.9mm 2mm;
+        color: var(--blue-950);
+        background: var(--blue-50);
+        border: 1px solid rgba(20, 120, 237, 0.14);
+        border-radius: 999px;
+        font-size: 9px;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      .info {
+        display: grid;
+        gap: 1.5mm;
+      }
+
+      .info-row {
+        display: flex;
+        align-items: center;
+        gap: 2mm;
+        color: var(--text);
+        font-size: 9.4px;
+        font-weight: 800;
+        line-height: 1.35;
+        text-decoration: none;
+      }
+
+      .icon {
+        width: 5.6mm;
+        height: 5.6mm;
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        color: var(--blue-600);
+        background: var(--blue-50);
+        border: 1px solid rgba(20, 120, 237, 0.12);
+        border-radius: 8px;
+      }
+
+      svg {
+        width: 3.3mm;
+        height: 3.3mm;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2.2;
+      }
+
+      .qr-panel {
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 1.6mm;
+        padding: 2.2mm;
+        background: linear-gradient(180deg, var(--blue-50), #ffffff);
+        border: 1px solid rgba(20, 120, 237, 0.16);
+        border-radius: 8px;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .qr-panel img {
+        width: 22.5mm;
+        height: 22.5mm;
+        display: block;
+        background: #ffffff;
+        border: 1px solid rgba(8, 47, 98, 0.1);
+        border-radius: 8px;
+      }
+
+      .scan-text {
+        margin: 0;
+        color: var(--blue-950);
+        font-size: 8.4px;
+        font-weight: 900;
+        line-height: 1.25;
+        text-align: center;
+      }
+
+      .url {
+        margin: 0;
+        color: var(--muted);
+        direction: ltr;
+        font-size: 7.2px;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        word-break: break-all;
+      }
+
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      @media print {
+        body {
+          min-height: auto;
+          padding: 0;
+          background: #ffffff;
+        }
+
+        .print-note {
+          display: none;
+        }
+
+        .business-card {
+          box-shadow: none;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+      }
+
+      @media (max-width: 520px) {
+        body {
+          padding: 14px;
+        }
+
+        .business-card {
+          width: min(100%, 90mm);
+          height: auto;
+          min-height: 55mm;
+          grid-template-columns: 1fr;
+        }
+
+        .qr-panel {
+          grid-template-columns: auto 1fr;
+          justify-items: start;
+        }
+
+        .qr-panel img {
+          width: 25mm;
+          height: 25mm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card-wrap" aria-label="بطاقة أعمال آدم بن عافية">
+      <p class="print-note">بطاقة أعمال جاهزة للطباعة بمقاس 90 × 55 مم</p>
+
+      <section class="business-card">
+        <img
+          class="card-portrait"
+          src="assets/adem-portrait-cutout.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="identity">
+          <div class="brand-row">
+            
+            <div>
+              <h1>آدم بن عافية</h1>
+              <p class="role">فني سباكة، تدفئة، تبريد وتكييف</p>
+            </div>
+          </div>
+
+          <ul class="services" aria-label="الخدمات">
+            <li>السباكة</li>
+            <li>التدفئة</li>
+            <li>التبريد والتكييف</li>
+            <li>صيانة وتدخل سريع</li>
+          </ul>
+
+          <div class="info">
+            <a class="info-row" href="https://wa.me/21695777859" target="_blank" rel="noopener">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M6.6 3.5 9.3 3c.6-.1 1.2.3 1.4.8l.9 2.8c.2.5 0 1-.4 1.3L9.9 9c.9 1.8 2.4 3.3 4.1 4.1l1.2-1.3c.4-.4.9-.5 1.4-.4l2.8.9c.6.2.9.8.8 1.4l-.5 2.7c-.1.6-.6 1.1-1.2 1.1C10.7 17.5 4.5 11.3 4.5 3.5c0-.6.5-1.1 1.1-1.2Z" />
+                </svg>
+              </span>
+              <span dir="ltr">+216 95 777 859</span>
+            </a>
+            <div class="info-row">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 21s7-5.1 7-11a7 7 0 0 0-14 0c0 5.9 7 11 7 11Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              </span>
+              <span>خنيس، المنستير، تونس</span>
+            </div>
+            <a
+              class="info-row"
+              href="https://www.tiktok.com/@adembenafia5?_r=1&_t=ZS-95rv6AkxQrE"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15.4 3c.3 2.6 1.8 4.1 4.6 4.3v3.1a8.2 8.2 0 0 1-4.6-1.3v5.7c0 3-2.2 5.2-5.3 5.2-3 0-5.2-2.1-5.2-4.9 0-3 2.4-5.1 5.6-4.8v3.3c-1.4-.3-2.4.4-2.4 1.5 0 1 .8 1.7 1.9 1.7 1.2 0 2-.8 2-2.2V3h3.4Z" />
+                </svg>
+              </span>
+              <span dir="ltr">@adembenafia5</span>
+            </a>
+          </div>
+        </div>
+
+        <a
+          class="qr-panel"
+          href="https://adembenafia.netlify.app"
+          target="_blank"
+          rel="noopener"
+          aria-label="رمز QR للموقع"
+        >
+          <img src="assets/qr-adembenafia.svg" alt="رمز QR لزيارة موقع آدم بن عافية" />
+          <p class="scan-text">امسح الرمز لزيارة الموقع</p>
+          <p class="url">adembenafia.netlify.app</p>
+        </a>
+      </section>
+    </main>
+  </body>
+</html>
